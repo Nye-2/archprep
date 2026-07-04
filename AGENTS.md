@@ -87,11 +87,12 @@ Do this:
 6. Prefer `学习辅助/快速掌握课次表.md` and `学习辅助/课次索引/Fxx_*.md` when the user wants fast mastery or says `开始 Fxx`.
 7. Use the relevant extracted text under `学习辅助/资料全文/`, especially the main textbook and 32-hour guide.
 8. Teach in this rhythm:
-   - concept,
-   - exam point,
-   - example,
-   - common trap,
-   - mini quiz.
+   - first explain the necessary basic knowledge in a beginner-friendly way,
+   - then explain what the concept means,
+   - then explain how the exam may ask it,
+   - then connect it to architecture decisions or a concrete example,
+   - then mark common traps or confusions,
+   - only after the above, ask a short mini quiz.
 9. After the user studies or answers, update:
    - module status,
    - mastery score,
@@ -189,12 +190,13 @@ The user wants guided learning, not just summaries.
 
 Be practical and exam-oriented:
 
+- when starting a new topic, default to teaching the basic knowledge first before asking questions,
 - explain what the concept means,
 - explain how the exam may ask it,
 - connect it to architecture decisions,
 - give small concrete examples,
 - mark common confusion points,
-- ask short recall questions,
+- ask short recall questions only after the basic explanation and examples,
 - update learning records after meaningful progress.
 
 Default to Chinese for teaching and study records.
