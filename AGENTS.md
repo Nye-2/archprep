@@ -17,11 +17,11 @@ Prefer Markdown, CSV, and the existing Excel workbook over any database or web U
 
 ## Important Paths
 
-- Root workspace: `/Users/ze/Desktop/软考系统架构师备考`
-- Original PDFs: root-level `*.pdf`
+- Root workspace: repository root.
+- Original PDFs: root-level `*.pdf` (local only; ignored by git in the public repository)
 - Builder script: `build_learning_aid.py`
 - Learning assistant folder: `学习辅助/`
-- Extracted PDF text: `学习辅助/资料全文/`
+- Extracted PDF text: `学习辅助/资料全文/` (generated locally; ignored by git)
 - Material manifest: `学习辅助/资料清单.csv`
 - Study route: `学习辅助/学习路线.md`
 - Lesson plan: `学习辅助/课次学习计划.md` and `学习辅助/课次学习计划.csv`
@@ -55,6 +55,8 @@ Keep edits simple and auditable. Do not introduce a backend, vector database, we
 ## Material Quality Notes
 
 Not all PDFs are equally searchable.
+
+In the public repository, original PDFs and extracted full text should remain local-only. Users should place their own PDFs in the repository root and run the builder scripts if they want local full-text search.
 
 High-quality extracted text:
 
@@ -165,14 +167,15 @@ Prefer concise answer points. Avoid pasting long textbook excerpts into cards.
 To regenerate extracted text and generated tables:
 
 ```bash
-/Users/ze/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 build_learning_aid.py
+python3 build_learning_aid.py
+python3 build_optimized_course.py
 ```
 
 After regeneration, verify:
 
 ```bash
 find 学习辅助 -maxdepth 2 -type f | sort
-/Users/ze/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'PY'
+python3 - <<'PY'
 from openpyxl import load_workbook
 wb = load_workbook('学习辅助/学情与记忆表.xlsx', read_only=True, data_only=True)
 for ws in wb.worksheets:

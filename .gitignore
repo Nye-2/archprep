@@ -1,0 +1,9 @@
+# Local source materials. Put PDFs in the repo root locally, then run the
+# builder scripts to generate personal extracted text and study tables.
+*.pdf
+
+# Generated from copyrighted/local PDFs; keep local by default.
+学习辅助/资料全文/
+
+# Local macOS metadata.
+.DS_Store
